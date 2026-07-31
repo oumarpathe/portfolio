@@ -9,6 +9,7 @@ import Projects from '@/components/Projects';
 import Portfolio from '@/components/Portfolio';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import WhatsAppFloat from '@/components/WhatsAppFloat';
 import { translations } from '@/data/translations';
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
       <Portfolio lang={lang} t={t} />
       <Contact lang={lang} t={t} />
       <Footer lang={lang} t={t} />
+      <WhatsAppFloat />
     </main>
   );
 }

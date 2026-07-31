@@ -89,7 +89,7 @@ export default function Contact({ lang = 'fr', t }) {
               </a>
 
               <a
-                href="https://wa.me/224629761772"
+                href="https://wa.me/qr/7RUF5EGDJK2WF1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center space-x-3 sm:space-x-4 p-2.5 sm:p-3 rounded-2xl hover:bg-white/5 transition-colors group"
@@ -135,7 +135,7 @@ export default function Contact({ lang = 'fr', t }) {
                   <Linkedin className="w-4 h-4 sm:w-5 sm:h-5" />
                 </a>
                 <a
-                  href="https://wa.me/224629761772"
+                  href="https://wa.me/qr/7RUF5EGDJK2WF1"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2.5 sm:p-3 rounded-xl glass-pill hover:bg-white/10 text-slate-300 hover:text-white transition-all hover:scale-105 border border-white/10"
