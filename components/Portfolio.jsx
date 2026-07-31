@@ -13,28 +13,28 @@ export default function Portfolio({ lang = 'fr', t }) {
     : projectsData.filter((p) => p.tags.includes(selectedTech));
 
   return (
-    <section id="portfolio" className="relative py-28 px-6 max-w-6xl mx-auto">
+    <section id="portfolio" className="relative py-16 sm:py-24 lg:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
       {/* Background Accent */}
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-600/5 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
+      <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-3">
         <span className="text-blue-500 font-mono text-sm font-semibold tracking-wider uppercase">{t.portfolio.tag}</span>
-        <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
           {t.portfolio.title}
         </h2>
-        <p className="text-slate-400 text-base sm:text-lg font-light">
+        <p className="text-slate-400 text-sm sm:text-base lg:text-lg font-light px-2">
           {t.portfolio.subtitle}
         </p>
       </div>
 
       {/* Tech Filter Badges */}
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-14">
+      <div className="flex flex-wrap items-center justify-center gap-2 mb-8 sm:mb-14 px-2">
         {techBadges.map((tech) => (
           <button
             key={tech}
             onClick={() => setSelectedTech(tech)}
-            className={`px-4 py-2 rounded-full text-xs font-mono font-medium transition-all duration-300 ${
+            className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-mono font-medium transition-all duration-300 ${
               selectedTech === tech
                 ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30 scale-105'
                 : 'glass-pill text-slate-400 hover:text-white border border-white/10 hover:border-white/20'
@@ -46,7 +46,7 @@ export default function Portfolio({ lang = 'fr', t }) {
       </div>
 
       {/* Gallery Showcase Grid */}
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         <AnimatePresence>
           {filteredProjects.map((project) => {
             const description = lang === 'en' ? project.desc_en : project.desc_fr;
@@ -63,24 +63,24 @@ export default function Portfolio({ lang = 'fr', t }) {
                 className={`group relative rounded-3xl overflow-hidden glass-card border ${project.borderColor} shadow-xl flex flex-col justify-between`}
               >
                 {/* Header Banner */}
-                <div className={`p-6 bg-gradient-to-br ${project.accentColor} border-b border-white/5`}>
+                <div className={`p-4 sm:p-6 bg-gradient-to-br ${project.accentColor} border-b border-white/5`}>
                   <div className="flex items-center justify-between mb-2">
                     <span className={`glass-pill px-3 py-1 rounded-full text-[11px] font-mono font-medium border ${project.badgeColor}`}>
                       {project.category}
                     </span>
-                    <FolderGit2 className="w-5 h-5 text-slate-400" />
+                    <FolderGit2 className="w-4 h-4 sm:w-5 sm:h-5 text-slate-400" />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-0.5">{project.title}</h3>
+                  <h3 className="text-lg sm:text-xl font-bold text-white mb-0.5">{project.title}</h3>
                   <p className="text-xs text-slate-300 font-mono">{subtitle}</p>
                 </div>
 
                 {/* Body Content */}
-                <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                <div className="p-4 sm:p-6 space-y-3 sm:space-y-4 flex-1 flex flex-col justify-between">
                   <p className="text-xs sm:text-sm text-slate-300 font-light leading-relaxed">
                     {description}
                   </p>
                   
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 pt-2 sm:pt-3 border-t border-white/5">
                     <div className="flex flex-wrap gap-1">
                       {project.tags.map((tTag) => (
                         <span key={tTag} className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
@@ -94,13 +94,13 @@ export default function Portfolio({ lang = 'fr', t }) {
                         href={project.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center space-x-1 text-xs font-medium text-blue-400 hover:text-blue-300"
+                        className="inline-flex items-center space-x-1 text-xs font-medium text-blue-400 hover:text-blue-300 flex-shrink-0"
                       >
                         <span>{t.projects.viewLive}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     ) : (
-                      <span className="inline-flex items-center space-x-1 text-[11px] font-mono text-slate-400">
+                      <span className="inline-flex items-center space-x-1 text-[11px] font-mono text-slate-400 flex-shrink-0">
                         <ShieldCheck className="w-3 h-3 text-blue-400" />
                         <span>Privé</span>
                       </span>

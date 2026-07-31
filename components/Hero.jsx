@@ -7,7 +7,7 @@ import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react';
 
 export default function Hero({ lang = 'fr', t }) {
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden pt-20">
+    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden pt-24 sm:pt-20">
       {/* Background Mountain Image */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -24,7 +24,7 @@ export default function Hero({ lang = 'fr', t }) {
       </div>
 
       {/* Content Container */}
-      <div className="relative z-10 max-w-5xl mx-auto px-6 text-center flex flex-col items-center justify-center">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center justify-center w-full">
         {/* Status Badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -42,7 +42,7 @@ export default function Hero({ lang = 'fr', t }) {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight"
+          className="text-3xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-4 sm:mb-6 leading-tight"
         >
           {t.hero.titleFirst} <span className="text-gradient-accent">{t.hero.titleLast}</span>
         </motion.h1>
@@ -52,7 +52,7 @@ export default function Hero({ lang = 'fr', t }) {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-lg sm:text-xl md:text-2xl text-slate-300 font-light max-w-3xl mb-10 leading-relaxed"
+          className="text-base sm:text-xl md:text-2xl text-slate-300 font-light max-w-3xl mb-8 sm:mb-10 leading-relaxed px-2"
         >
           {t.hero.subtitle}
         </motion.p>
