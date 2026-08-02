@@ -13,7 +13,7 @@ export default function Portfolio({ lang = 'fr', t }) {
     : projectsData.filter((p) => p.tags.includes(selectedTech));
 
   return (
-    <section id="portfolio" className="relative py-16 sm:py-24 lg:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
+    <section id="portfolio" className="relative overflow-hidden py-16 sm:py-24 lg:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
       {/* Background Accent */}
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-600/5 rounded-full blur-[140px] pointer-events-none" />
 

@@ -17,7 +17,7 @@ export default function Home() {
   const t = translations[lang] || translations.fr;
 
   return (
-    <main className="min-h-dvh bg-[#090a0f] text-slate-100 relative">
+    <main className="min-h-dvh bg-[#090a0f] text-slate-100 relative w-full overflow-x-hidden">
       <Navbar lang={lang} setLang={setLang} t={t} />
       <Hero lang={lang} t={t} />
       <Biography lang={lang} t={t} />

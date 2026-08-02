@@ -16,7 +16,7 @@ const categoryIcons = {
 
 export default function StackSection({ lang = 'fr', t }) {
   return (
-    <section id="stack" className="relative py-16 sm:py-24 lg:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
+    <section id="stack" className="relative overflow-hidden py-16 sm:py-24 lg:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
       {/* Background Glow */}
       <div className="absolute top-1/3 right-10 w-96 h-96 bg-blue-600/5 rounded-full blur-[140px] pointer-events-none" />
 

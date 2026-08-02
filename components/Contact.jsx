@@ -47,7 +47,7 @@ export default function Contact({ lang = 'fr', t }) {
   };
 
   return (
-    <section id="contact" className="relative py-16 sm:py-24 lg:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
+    <section id="contact" className="relative overflow-hidden py-16 sm:py-24 lg:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
       {/* Background Accent */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-blue-600/5 rounded-full blur-[160px] pointer-events-none" />
 
