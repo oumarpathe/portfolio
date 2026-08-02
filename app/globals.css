@@ -8,7 +8,11 @@
     --foreground: 210 40% 98%;
   }
 
-  html {
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
     scroll-behavior: smooth;
   }
 

@@ -89,7 +89,7 @@ export default function MessagesPage() {
   // ── LOGIN SCREEN ──
   if (!pwd) {
     return (
-      <div className="min-h-screen bg-[#090a0f] flex items-center justify-center px-4">
+      <div className="min-h-dvh bg-[#090a0f] flex items-center justify-center px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -141,7 +141,7 @@ export default function MessagesPage() {
 
   // ── DASHBOARD ──
   return (
-    <div className="min-h-screen bg-[#090a0f] text-slate-100">
+    <div className="min-h-dvh bg-[#090a0f] text-slate-100">
       {/* Top bar */}
       <header className="border-b border-white/10 bg-slate-950/80 backdrop-blur-xl sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">

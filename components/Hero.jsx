@@ -7,7 +7,7 @@ import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react';
 
 export default function Hero({ lang = 'fr', t }) {
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden pt-24 sm:pt-20">
+    <section className="relative w-full min-h-dvh flex items-center justify-center overflow-hidden pt-24 sm:pt-20">
       {/* Background Mountain Image */}
       <div className="absolute inset-0 z-0">
         <Image

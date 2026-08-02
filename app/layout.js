@@ -46,7 +46,7 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#090a0f] text-slate-100 antialiased selection:bg-blue-500 selection:text-white min-h-screen w-full overflow-x-hidden" suppressHydrationWarning>
+      <body className="bg-[#090a0f] text-slate-100 antialiased selection:bg-blue-500 selection:text-white min-h-dvh w-full overflow-x-hidden" suppressHydrationWarning>
         {children}
       </body>
     </html>
