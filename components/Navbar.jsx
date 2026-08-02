@@ -11,6 +11,7 @@ export default function Navbar({ lang, setLang, t }) {
   const [projectsDropdownOpen, setProjectsDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [isBlurActive, setIsBlurActive] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.add('dark');
@@ -23,6 +24,19 @@ export default function Navbar({ lang, setLang, t }) {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+      setIsBlurActive(false);
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
 
   const toggleLanguage = () => {
     setLang(lang === 'fr' ? 'en' : 'fr');
@@ -134,7 +148,7 @@ export default function Navbar({ lang, setLang, t }) {
           </div>
 
           {/* === MOBILE LAYOUT (< md) : 3-column grid === */}
-          <div className="flex md:hidden items-center justify-between">
+          <div className="relative flex md:hidden items-center justify-between">
             {/* Left: Language Switcher */}
             <button
               onClick={toggleLanguage}
@@ -173,7 +187,14 @@ export default function Navbar({ lang, setLang, t }) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 md:hidden bg-slate-950/98 backdrop-blur-3xl flex flex-col justify-between p-6 sm:p-8 overflow-y-auto min-h-screen"
+            onAnimationComplete={() => {
+              if (mobileMenuOpen) {
+                setIsBlurActive(true);
+              }
+            }}
+            className={`fixed inset-0 z-50 md:hidden bg-slate-950/98 flex flex-col justify-between p-6 sm:p-8 overflow-y-auto h-dvh transition-[backdrop-filter] duration-300 ${
+              isBlurActive ? 'backdrop-blur-xl' : 'backdrop-blur-none'
+            }`}
           >
             {/* Header in Overlay */}
             <div className="flex items-center justify-between pt-2">
