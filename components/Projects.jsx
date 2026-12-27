@@ -68,7 +68,7 @@ export default function Projects() {
                     {project.description}
                   </p>
 
-                  <ul className="flex flex-wrap gap-2" aria-label="Technologies utilisées">
+                  <ul className="flex flex-wrap gap-2 mb-3" aria-label="Technologies utilisées">
                     {project.tags.map((tag) => (
                       <li
                         key={tag}
@@ -78,6 +78,18 @@ export default function Projects() {
                       </li>
                     ))}
                   </ul>
+
+                  {project.href && (
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs text-[#60a5fa] hover:underline"
+                    >
+                      Voir le site
+                      <ArrowUpRight size={12} />
+                    </a>
+                  )}
                 </div>
 
                 {/* Image */}
