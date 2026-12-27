@@ -3,7 +3,7 @@ export const site = {
   initials: 'OPB',
   url: 'https://www.oumarfl.com',
   description:
-    'Développeur full-stack basé à Conakry. Je conçois des logiciels métier et des interfaces web/mobile.',
+    'Développeur full-stack. Je conçois des logiciels métier et des interfaces web/mobile.',
   ogImage: '/og.png',
 };
 
@@ -38,7 +38,7 @@ export const projects = [
     description:
       'Logiciel de gestion du pointage par QR code et des ressources humaines. Suivi des présences, gestion des congés et génération de rapports.',
     tags: ['React', 'Laravel', 'React Native'],
-    image: '/images/projects/g-point-sat.png',
+    image: '/images/projects/g-point.png',
     href: null,
     isPrivate: true,
   },
@@ -47,8 +47,8 @@ export const projects = [
     title: 'AgrotechGN',
     description:
       'Application de gestion agricole : suivi des parcelles et des superficies, calendrier des tâches, suivi de la rentabilité, gestion des stocks.',
-    tags: ['Laravel', 'Vue.js', 'MySQL'],
-    image: '/images/projects/agrotechgn.png',
+    tags: ['MongoDB', 'Express', 'React', 'Node.js'],
+    image: '/images/projects/agrotech.png',
     href: 'https://agrotechgn.onrender.com',
     isPrivate: false,
   },
@@ -57,7 +57,7 @@ export const projects = [
     title: 'Mservices',
     description:
       "Site d'une entreprise de Conakry active dans quatre pôles : communication visuelle, Alucobond et découpe CNC, immobilier, agriculture. Présentation des services et réalisations, blog, demande de devis et espace de connexion.",
-    tags: ['React', 'Node.js', 'MongoDB'],
+    tags: ['React', 'Node.js', 'Express', 'PostgreSQL'],
     image: '/images/projects/mservices.png',
     href: 'https://mservices-sigma.vercel.app',
     isPrivate: false,
@@ -67,15 +67,15 @@ export const projects = [
 export const expertise = [
   {
     title: 'Interfaces',
-    items: ['React', 'Next.js', 'Tailwind CSS', 'Framer Motion'],
+    items: ['React', 'Tailwind CSS', 'Framer Motion'],
   },
   {
     title: 'API et données',
-    items: ['Node.js', 'Express', 'PostgreSQL', 'MongoDB'],
+    items: ['Node.js', 'Express', 'PostgreSQL'],
   },
   {
-    title: 'Déploiement',
-    items: ['Git', 'GitHub', 'Vercel', 'DNS', 'cPanel'],
+    title: 'Administration système',
+    items: ['Git', 'GitHub', 'Vercel'],
   },
 ];
 

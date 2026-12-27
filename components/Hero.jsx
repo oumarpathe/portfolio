@@ -7,8 +7,7 @@ export default function Hero() {
         {site.name}
       </h1>
       <p className="dark:text-neutral-400 text-neutral-600 leading-relaxed">
-        Développeur full-stack basé à Conakry, Guinée.{' '}
-        <br className="hidden sm:block" />
+        Développeur full-stack.{' '}
         Je conçois des logiciels métier et des interfaces web/mobile.
       </p>
     </section>
