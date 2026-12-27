@@ -9,13 +9,13 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main className="max-w-content mx-auto px-6">
+      <main className="max-w-content mx-auto px-4 sm:px-6">
         <Hero />
         <Projects />
         <About />
         <Contact />
       </main>
-      <div className="max-w-content mx-auto px-6">
+      <div className="max-w-content mx-auto px-4 sm:px-6">
         <Footer />
       </div>
     </>
