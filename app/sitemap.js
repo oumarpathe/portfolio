@@ -1,12 +1,12 @@
-export default function sitemap() {
-  const baseUrl = 'https://oumarpathe.dev';
+import { site } from '@/data/content';
 
+export default function sitemap() {
   return [
     {
-      url: baseUrl,
+      url: site.url,
       lastModified: new Date(),
       changeFrequency: 'monthly',
-      priority: 1.0,
+      priority: 1,
     },
   ];
 }

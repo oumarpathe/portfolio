@@ -1,52 +1,68 @@
 import './globals.css';
+import { site } from '@/data/content';
 
 export const metadata = {
-  title: 'Oumar Pathé Bah | Full-Stack Software Engineer & OPB GROUPE',
-  description: 'Portfolio professionnel d\'Oumar Pathé Bah, Développeur Full-Stack MERN & Laravel spécialisé en applications web haut de gamme, ERP et systèmes digitaux.',
-  keywords: ['Oumar Pathé Bah', 'Software Engineer', 'React', 'Next.js', 'Node.js', 'Laravel', 'PostgreSQL', 'Conakry', 'Guinée', 'OPB GROUPE'],
-  authors: [{ name: 'Oumar Pathé Bah' }],
-  creator: 'Oumar Pathé Bah',
-  metadataBase: new URL('https://oumarpathe.dev'),
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} — Développeur full-stack`,
+    template: `%s — ${site.name}`,
+  },
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  alternates: {
+    canonical: site.url,
+  },
   openGraph: {
-    title: 'Oumar Pathé Bah | Software Engineer',
-    description: 'Architecting scalable enterprise applications & modern web experiences.',
-    url: 'https://oumarpathe.dev',
-    siteName: 'Oumar Pathé Bah Portfolio',
+    type: 'website',
+    url: site.url,
+    siteName: site.name,
+    title: `${site.name} — Développeur full-stack`,
+    description: site.description,
     images: [
       {
-        url: '/images/hero-mountain.png',
+        url: site.ogImage,
         width: 1200,
         height: 630,
-        alt: 'Oumar Pathé Bah Portfolio',
+        alt: site.name,
       },
     ],
     locale: 'fr_FR',
-    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${site.name} — Développeur full-stack`,
+    description: site.description,
+    images: [site.ogImage],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: { index: true, follow: true },
   },
 };
 
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 5,
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+  ],
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className="dark scroll-smooth" suppressHydrationWarning>
+    <html lang="fr" className="dark" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="bg-[#090a0f] text-slate-100 antialiased selection:bg-blue-500 selection:text-white min-h-dvh w-full overflow-x-hidden" suppressHydrationWarning>
+      <body suppressHydrationWarning>
         {children}
       </body>
     </html>

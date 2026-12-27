@@ -1,97 +1,99 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { ExternalLink, ShieldCheck, FolderGit2, ArrowUpRight } from 'lucide-react';
-import { projectsData } from '@/data/projects';
+import { useState } from 'react';
+import Image from 'next/image';
+import { ArrowUpRight, Lock } from 'lucide-react';
+import { projects } from '@/data/content';
 
-export default function Projects({ lang = 'fr', t }) {
+export default function Projects() {
+  const [hovered, setHovered] = useState(null);
+
   return (
-    <section id="projects" className="relative py-16 sm:py-24 lg:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-3">
-        <span className="text-blue-500 font-mono text-sm font-semibold tracking-wider uppercase">{t.projects.tag}</span>
-        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
-          {t.projects.title}
-        </h2>
-        <p className="text-slate-400 text-sm sm:text-base lg:text-lg font-light px-2">
-          {t.projects.subtitle}
-        </p>
-      </div>
+    <section id="projets" className="py-16 scroll-mt-20">
+      <h2 className="text-xs font-semibold uppercase tracking-widest dark:text-neutral-500 text-neutral-400 mb-8">
+        Projets
+      </h2>
 
-      {/* Projects Grid - 2x2 Responsive Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
-        {projectsData.map((project, index) => {
-          const subtitle = lang === 'en' ? project.subtitle_en : project.subtitle_fr;
-          const description = lang === 'en' ? project.desc_en : project.desc_fr;
+      <div className="flex flex-col gap-1">
+        {projects.map((project) => {
+          const isActive = hovered === null || hovered === project.id;
 
           return (
-            <motion.div
+            <article
               key={project.id}
-              id={`project-${project.id}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`group relative glass-card rounded-3xl overflow-hidden border ${project.borderColor} shadow-2xl flex flex-col justify-between transition-all duration-500 hover:-translate-y-1.5`}
+              onMouseEnter={() => setHovered(project.id)}
+              onMouseLeave={() => setHovered(null)}
+              className={`group rounded-lg p-4 -mx-4 transition-all duration-200 ${
+                isActive
+                  ? 'opacity-100'
+                  : 'opacity-40'
+              } ${
+                hovered === project.id
+                  ? 'dark:bg-neutral-800/50 bg-neutral-100'
+                  : ''
+              }`}
             >
-              {/* Card Header */}
-              <div className={`p-5 sm:p-8 bg-gradient-to-br ${project.accentColor} border-b border-white/5 relative overflow-hidden`}>
-                <div className="flex items-center justify-between mb-3 sm:mb-4">
-                  <span className={`glass-pill px-3 py-1 rounded-full text-xs font-mono font-medium border ${project.badgeColor}`}>
-                    {project.category}
-                  </span>
-                  <FolderGit2 className="w-5 h-5 sm:w-6 sm:h-6 text-slate-400 group-hover:text-blue-400 transition-colors" />
-                </div>
-
-                <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white group-hover:text-blue-300 transition-colors tracking-tight">
-                  {project.title}
-                </h3>
-                <h4 className="text-xs sm:text-sm font-medium text-slate-300 font-mono mt-1">
-                  {subtitle}
-                </h4>
-              </div>
-
-              {/* Card Body */}
-              <div className="p-5 sm:p-8 space-y-4 flex-1 flex flex-col justify-between">
-                <p className="text-slate-300 text-xs sm:text-sm font-light leading-relaxed">
-                  {description}
-                </p>
-
-                <div className="space-y-3 sm:space-y-4 pt-3 sm:pt-4 border-t border-white/5">
-                  {/* Tech Tags */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[10px] sm:text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-900/80 text-slate-300 border border-white/10"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Action Link */}
-                  <div className="flex items-center justify-end pt-1">
-                    {project.live ? (
+              <div className="flex flex-col-reverse sm:flex-row sm:gap-6 gap-4">
+                {/* Texte */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 mb-2">
+                    {project.href ? (
                       <a
-                        href={project.live}
+                        href={project.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center space-x-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-blue-600/90 hover:bg-blue-500 text-white font-medium text-xs shadow-lg shadow-blue-600/30 hover:scale-105 transition-all group/link"
+                        className="font-medium text-sm dark:text-neutral-100 text-neutral-900 hover:text-[#60a5fa] transition-colors inline-flex items-center gap-1 group/link"
                       >
-                        <span>{t.projects.viewLive}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+                        {project.title}
+                        <ArrowUpRight
+                          size={14}
+                          className="opacity-0 group-hover/link:opacity-100 transition-opacity"
+                        />
                       </a>
                     ) : (
-                      <span className="inline-flex items-center space-x-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full glass-pill text-slate-400 text-[11px] font-mono border border-white/10 select-none">
-                        <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-blue-400" />
-                        <span>{lang === 'en' ? 'Internal / Enterprise System' : 'Système Interne / Privé'}</span>
+                      <span className="font-medium text-sm dark:text-neutral-100 text-neutral-900 inline-flex items-center gap-1.5">
+                        {project.title}
+                        <span
+                          title="Projet privé"
+                          aria-label="Projet privé"
+                          className="inline-flex"
+                        >
+                          <Lock size={11} className="dark:text-neutral-500 text-neutral-400" />
+                        </span>
                       </span>
                     )}
                   </div>
+
+                  <p className="text-sm dark:text-neutral-400 text-neutral-600 leading-relaxed mb-3">
+                    {project.description}
+                  </p>
+
+                  <ul className="flex flex-wrap gap-2" aria-label="Technologies utilisées">
+                    {project.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="text-xs font-medium px-2 py-0.5 rounded-full dark:bg-neutral-800 bg-neutral-200 dark:text-[#60a5fa] text-[#2563eb]"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Image */}
+                <div className="sm:w-36 sm:flex-shrink-0 w-full">
+                  <div className="relative w-full sm:w-36 aspect-video rounded-md overflow-hidden border dark:border-neutral-700/50 border-neutral-200">
+                    <Image
+                      src={project.image}
+                      alt={`Capture d'écran de ${project.title}`}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 144px"
+                      className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
                 </div>
               </div>
-            </motion.div>
+            </article>
           );
         })}
       </div>

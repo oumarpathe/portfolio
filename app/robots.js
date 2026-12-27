@@ -1,10 +1,8 @@
+import { site } from '@/data/content';
+
 export default function robots() {
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: '/api/',
-    },
-    sitemap: 'https://oumarpathe.dev/sitemap.xml',
+    rules: { userAgent: '*', allow: '/' },
+    sitemap: `${site.url}/sitemap.xml`,
   };
 }

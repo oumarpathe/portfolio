@@ -4,44 +4,49 @@
 
 @layer base {
   :root {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --accent: #60a5fa;
   }
 
-  html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    min-height: 100dvh;
+  html {
     scroll-behavior: smooth;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
   body {
-    background-color: #090a0f;
-    color: #f8fafc;
-    font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
+    @apply bg-[#0a0a0a] text-[#e5e5e5] antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Mode clair */
+  .light body,
+  html:not(.dark) body {
+    @apply bg-white text-[#171717];
+  }
+
+  ::selection {
+    background: rgba(96, 165, 250, 0.25);
   }
 }
 
-/* Glassmorphism Utilities */
-.glass-pill {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.glass-card {
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Text Gradient Utility */
-.text-gradient-accent {
-  background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #818cf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+@layer utilities {
+  .text-muted {
+    @apply text-[#a3a3a3];
+  }
+  .dark .text-muted {
+    @apply text-[#a3a3a3];
+  }
+  html:not(.dark) .text-muted {
+    @apply text-[#525252];
+  }
 }

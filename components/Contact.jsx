@@ -1,251 +1,156 @@
 'use client';
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, Loader2, Github, Linkedin, MessageSquare } from 'lucide-react';
+import { contact } from '@/data/content';
 
-export default function Contact({ lang = 'fr', t }) {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
+export default function Contact() {
+  const [form, setForm] = useState({ name: '', email: '', message: '', _trap: '' });
+  const [state, setState] = useState({ status: 'idle', error: null });
 
-  const [status, setStatus] = useState({
-    loading: false,
-    success: false,
-    error: null,
-  });
+  function handleChange(e) {
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  }
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e) => {
+  async function handleSubmit(e) {
     e.preventDefault();
-    setStatus({ loading: true, success: false, error: null });
+    setState({ status: 'loading', error: null });
 
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(form),
       });
-
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error || t.contact.errorMsg);
+        setState({ status: 'error', error: data.error || 'Une erreur est survenue.' });
+        return;
       }
 
-      setStatus({ loading: false, success: true, error: null });
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    } catch (err) {
-      setStatus({ loading: false, success: false, error: err.message });
+      setState({ status: 'success', error: null });
+      setForm({ name: '', email: '', message: '', _trap: '' });
+    } catch {
+      setState({ status: 'error', error: 'Impossible de joindre le serveur.' });
     }
-  };
+  }
 
   return (
-    <section id="contact" className="relative overflow-hidden py-16 sm:py-24 lg:py-28 px-4 sm:px-6 max-w-6xl mx-auto">
-      {/* Background Accent */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-blue-600/5 rounded-full blur-[160px] pointer-events-none" />
+    <section id="contact" className="py-16 scroll-mt-20">
+      <h2 className="text-xs font-semibold uppercase tracking-widest dark:text-neutral-500 text-neutral-400 mb-8">
+        Contact
+      </h2>
 
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-3">
-        <span className="text-blue-500 font-mono text-sm font-semibold tracking-wider uppercase">{t.contact.tag}</span>
-        <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
-          {t.contact.title}
-        </h2>
-        <p className="text-slate-400 text-sm sm:text-base lg:text-lg font-light px-2">
-          {t.contact.subtitle}
-        </p>
+      {/* Liens directs */}
+      <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm mb-10">
+        <a
+          href={`mailto:${contact.email}`}
+          className="dark:text-neutral-400 text-neutral-600 hover:text-[#60a5fa] transition-colors"
+        >
+          {contact.email}
+        </a>
+        <a
+          href={contact.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="dark:text-neutral-400 text-neutral-600 hover:text-[#60a5fa] transition-colors"
+        >
+          {contact.phone}
+        </a>
+        <a
+          href={contact.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="dark:text-neutral-400 text-neutral-600 hover:text-[#60a5fa] transition-colors"
+        >
+          github.com/oumarpathe
+        </a>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        {/* Left Column: Info & Social Links */}
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="lg:col-span-5 space-y-6 sm:space-y-8"
-        >
-          <div className="glass-card p-5 sm:p-8 rounded-3xl border border-white/10 space-y-5 sm:space-y-6">
-            <h3 className="text-lg sm:text-xl font-bold text-white">{t.contact.infoTitle}</h3>
+      {/* Formulaire */}
+      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+        {/* Champ piège anti-spam — caché des humains */}
+        <div aria-hidden="true" className="hidden">
+          <label htmlFor="_trap">Ne pas remplir</label>
+          <input
+            type="text"
+            id="_trap"
+            name="_trap"
+            value={form._trap}
+            onChange={handleChange}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
 
-            <div className="space-y-3 sm:space-y-4">
-              <a
-                href="mailto:oumar62976@gmail.com"
-                className="flex items-center space-x-3 sm:space-x-4 p-2.5 sm:p-3 rounded-2xl hover:bg-white/5 transition-colors group"
-              >
-                <div className="p-2.5 sm:p-3 rounded-xl bg-blue-500/10 text-blue-400 group-hover:scale-110 transition-transform flex-shrink-0">
-                  <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs text-slate-400 font-mono">Email</p>
-                  <p className="text-xs sm:text-sm font-medium text-white truncate">oumar62976@gmail.com</p>
-                </div>
-              </a>
-
-              <a
-                href="https://wa.me/qr/7RUF5EGDJK2WF1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center space-x-3 sm:space-x-4 p-2.5 sm:p-3 rounded-2xl hover:bg-white/5 transition-colors group"
-              >
-                <div className="p-2.5 sm:p-3 rounded-xl bg-emerald-500/10 text-emerald-400 group-hover:scale-110 transition-transform flex-shrink-0">
-                  <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-400 font-mono">{t.contact.phone}</p>
-                  <p className="text-xs sm:text-sm font-medium text-white">+224 629 76 17 72</p>
-                </div>
-              </a>
-
-              <div className="flex items-center space-x-3 sm:space-x-4 p-2.5 sm:p-3 rounded-2xl">
-                <div className="p-2.5 sm:p-3 rounded-xl bg-purple-500/10 text-purple-400 flex-shrink-0">
-                  <MapPin className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
-                <div>
-                  <p className="text-xs text-slate-400 font-mono">{t.contact.location}</p>
-                  <p className="text-xs sm:text-sm font-medium text-white">{t.contact.city}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Social Icons */}
-            <div className="pt-3 sm:pt-4 border-t border-white/10 space-y-3">
-              <p className="text-xs font-mono text-slate-400 uppercase tracking-wider">{t.contact.socialTitle}</p>
-              <div className="flex items-center space-x-3">
-                <a
-                  href="https://github.com/oumarpathe"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 sm:p-3 rounded-xl glass-pill hover:bg-white/10 text-slate-300 hover:text-white transition-all hover:scale-105 border border-white/10"
-                >
-                  <Github className="w-4 h-4 sm:w-5 sm:h-5" />
-                </a>
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 sm:p-3 rounded-xl glass-pill hover:bg-white/10 text-slate-300 hover:text-white transition-all hover:scale-105 border border-white/10"
-                >
-                  <Linkedin className="w-4 h-4 sm:w-5 sm:h-5" />
-                </a>
-                <a
-                  href="https://wa.me/qr/7RUF5EGDJK2WF1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2.5 sm:p-3 rounded-xl glass-pill hover:bg-white/10 text-slate-300 hover:text-white transition-all hover:scale-105 border border-white/10"
-                >
-                  <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" />
-                </a>
-              </div>
-            </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor="name" className="block text-xs dark:text-neutral-400 text-neutral-600 mb-1.5">
+              Nom
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              value={form.name}
+              onChange={handleChange}
+              autoComplete="name"
+              className="w-full px-3 py-2 text-sm rounded-md dark:bg-neutral-800 bg-neutral-100 dark:text-neutral-100 text-neutral-900 dark:border-neutral-700 border-neutral-300 border focus:outline-none focus:border-[#60a5fa] transition-colors"
+            />
           </div>
-        </motion.div>
+          <div>
+            <label htmlFor="email" className="block text-xs dark:text-neutral-400 text-neutral-600 mb-1.5">
+              E-mail
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              value={form.email}
+              onChange={handleChange}
+              autoComplete="email"
+              className="w-full px-3 py-2 text-sm rounded-md dark:bg-neutral-800 bg-neutral-100 dark:text-neutral-100 text-neutral-900 dark:border-neutral-700 border-neutral-300 border focus:outline-none focus:border-[#60a5fa] transition-colors"
+            />
+          </div>
+        </div>
 
-        {/* Right Column: Contact Form */}
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="lg:col-span-7"
+        <div>
+          <label htmlFor="message" className="block text-xs dark:text-neutral-400 text-neutral-600 mb-1.5">
+            Message
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            required
+            rows={5}
+            value={form.message}
+            onChange={handleChange}
+            className="w-full px-3 py-2 text-sm rounded-md dark:bg-neutral-800 bg-neutral-100 dark:text-neutral-100 text-neutral-900 dark:border-neutral-700 border-neutral-300 border focus:outline-none focus:border-[#60a5fa] transition-colors resize-none"
+          />
+        </div>
+
+        {state.status === 'error' && (
+          <p role="alert" className="text-sm text-red-500">
+            {state.error}
+          </p>
+        )}
+
+        {state.status === 'success' && (
+          <p role="status" className="text-sm text-emerald-500">
+            Message envoyé. Je vous répondrai rapidement.
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={state.status === 'loading'}
+          className="px-4 py-2 text-sm font-medium rounded-md dark:bg-neutral-800 bg-neutral-900 dark:text-neutral-100 text-white hover:bg-[#60a5fa] dark:hover:bg-[#60a5fa] dark:hover:text-neutral-900 hover:text-neutral-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          <form onSubmit={handleSubmit} className="glass-card p-5 sm:p-8 rounded-3xl border border-white/10 space-y-4 sm:space-y-5">
-            <h3 className="text-lg sm:text-xl font-bold text-white mb-1 sm:mb-2">{t.contact.formTitle}</h3>
-
-            {status.success && (
-              <div className="flex items-center space-x-3 p-3 sm:p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm">
-                <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
-                <span>{t.contact.successMsg}</span>
-              </div>
-            )}
-
-            {status.error && (
-              <div className="flex items-center space-x-3 p-3 sm:p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs sm:text-sm">
-                <AlertCircle className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
-                <span>{status.error}</span>
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              <div>
-                <label className="block text-xs font-mono text-slate-300 mb-1.5 sm:mb-2">{t.contact.nameLabel}</label>
-                <input
-                  type="text"
-                  name="name"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder={t.contact.namePlaceholder}
-                  className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-slate-900/60 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-mono text-slate-300 mb-1.5 sm:mb-2">{t.contact.emailLabel}</label>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder={t.contact.emailPlaceholder}
-                  className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-slate-900/60 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors text-sm"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-mono text-slate-300 mb-1.5 sm:mb-2">{t.contact.subjectLabel}</label>
-              <input
-                type="text"
-                name="subject"
-                required
-                value={formData.subject}
-                onChange={handleChange}
-                placeholder={t.contact.subjectPlaceholder}
-                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-slate-900/60 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors text-sm"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-mono text-slate-300 mb-1.5 sm:mb-2">{t.contact.messageLabel}</label>
-              <textarea
-                name="message"
-                required
-                rows={4}
-                value={formData.message}
-                onChange={handleChange}
-                placeholder={t.contact.messagePlaceholder}
-                className="w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl bg-slate-900/60 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors text-sm resize-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={status.loading}
-              className="w-full py-3 sm:py-4 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-medium text-sm shadow-lg shadow-blue-600/30 transition-all duration-300 flex items-center justify-center space-x-2"
-            >
-              {status.loading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>{t.contact.sendingBtn}</span>
-                </>
-              ) : (
-                <>
-                  <Send className="w-4 h-4" />
-                  <span>{t.contact.sendBtn}</span>
-                </>
-              )}
-            </button>
-          </form>
-        </motion.div>
-      </div>
+          {state.status === 'loading' ? 'Envoi…' : 'Envoyer'}
+        </button>
+      </form>
     </section>
   );
 }
