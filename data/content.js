@@ -3,7 +3,7 @@ export const site = {
   initials: 'OPB',
   url: 'https://www.oumarfl.com',
   description:
-    'Développeur full-stack. Je conçois des logiciels métier et des interfaces web/mobile.',
+    'Développeur full-stack à Conakry. Je crée des logiciels de gestion ainsi que des applications web et mobiles pour les entreprises.',
   ogImage: '/og.png',
 };
 
@@ -36,9 +36,9 @@ export const projects = [
     id: 'g-point',
     title: 'G-Point',
     description:
-      'Logiciel de gestion du pointage par QR code et des ressources humaines. Suivi des présences, gestion des congés et génération de rapports.',
+      "Solution de gestion des ressources humaines avec pointage par QR code. Elle permet de suivre les présences, de gérer les congés et de produire des rapports.",
     tags: ['React', 'Laravel', 'React Native'],
-    image: '/images/projects/g-point.png',
+    image: '/images/projects/g-point.webp',
     href: null,
     isPrivate: true,
   },
@@ -46,9 +46,9 @@ export const projects = [
     id: 'agrotechgn',
     title: 'AgrotechGN',
     description:
-      'Application de gestion agricole : suivi des parcelles et des superficies, calendrier des tâches, suivi de la rentabilité, gestion des stocks.',
+      "Application de gestion agricole pour suivre les parcelles et leurs superficies, planifier les tâches, gérer les stocks et mesurer la rentabilité.",
     tags: ['MongoDB', 'Express', 'React', 'Node.js'],
-    image: '/images/projects/agrotech.png',
+    image: '/images/projects/agrotech.webp',
     href: 'https://agrotechgn.onrender.com',
     isPrivate: false,
   },
@@ -56,25 +56,35 @@ export const projects = [
     id: 'mservices',
     title: 'Mservices',
     description:
-      "Site d'une entreprise de Conakry active dans quatre pôles : communication visuelle, Alucobond et découpe CNC, immobilier, agriculture. Présentation des services et réalisations, blog, demande de devis et espace de connexion.",
+      "Site d'une entreprise de Conakry spécialisée en communication visuelle, Alucobond et découpe CNC, immobilier et agriculture. On y découvre ses services et ses réalisations, on lit son blog et on demande un devis. Un espace de connexion est également disponible.",
     tags: ['React', 'Node.js', 'Express', 'PostgreSQL'],
-    image: '/images/projects/mservices.png',
+    image: '/images/projects/mservices.webp',
     href: 'https://mservices-sigma.vercel.app',
     isPrivate: false,
+  },
+  {
+    id: 'free-life',
+    title: 'Free Life',
+    description:
+      "Application web installable qui simplifie les cotisations mensuelles entre amis. Chaque paiement est justifié puis validé, et le groupe suit sa caisse, son historique et ses reçus. Des rappels signalent les échéances.",
+    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Tailwind CSS'],
+    image: '/images/projects/free-life.webp',
+    href: null,
+    isPrivate: true,
   },
 ];
 
 export const expertise = [
   {
     title: 'Interfaces',
-    items: ['React', 'Tailwind CSS', 'Framer Motion'],
+    items: ['React', 'React Native', 'Tailwind CSS', 'Framer Motion'],
   },
   {
     title: 'API et données',
-    items: ['Node.js', 'Express', 'PostgreSQL'],
+    items: ['Node.js', 'Express', 'Laravel', 'PostgreSQL', 'MongoDB'],
   },
   {
-    title: 'Administration système',
+    title: 'Outils',
     items: ['Git', 'GitHub', 'Vercel'],
   },
 ];

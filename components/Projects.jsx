@@ -1,113 +1,80 @@
-'use client';
-
-import { useState } from 'react';
 import Image from 'next/image';
 import { ArrowUpRight, Lock } from 'lucide-react';
 import { projects } from '@/data/content';
+import SectionTitle from './SectionTitle';
 
 export default function Projects() {
-  const [hovered, setHovered] = useState(null);
-
   return (
     <section id="projets" className="py-16 scroll-mt-20">
-      <h2 className="text-xs font-semibold uppercase tracking-widest dark:text-neutral-500 text-neutral-400 mb-8">
-        Projets
-      </h2>
+      <SectionTitle>Projets</SectionTitle>
 
-      <div className="flex flex-col gap-1">
-        {projects.map((project) => {
-          const isActive = hovered === null || hovered === project.id;
-
-          return (
-            <article
-              key={project.id}
-              onMouseEnter={() => setHovered(project.id)}
-              onMouseLeave={() => setHovered(null)}
-              className={`group rounded-lg p-4 -mx-4 transition-all duration-200 ${
-                isActive
-                  ? 'opacity-100'
-                  : 'opacity-40'
-              } ${
-                hovered === project.id
-                  ? 'dark:bg-neutral-800/50 bg-neutral-100'
-                  : ''
-              }`}
-            >
-              <div className="flex flex-col-reverse sm:flex-row sm:gap-6 gap-4">
-                {/* Texte */}
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 mb-2">
-                    {project.href ? (
-                      <a
-                        href={project.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-medium text-sm dark:text-neutral-100 text-neutral-900 hover:text-[#60a5fa] transition-colors inline-flex items-center gap-1 group/link"
-                      >
-                        {project.title}
-                        <ArrowUpRight
-                          size={14}
-                          className="opacity-0 group-hover/link:opacity-100 transition-opacity"
-                        />
-                      </a>
-                    ) : (
-                      <span className="font-medium text-sm dark:text-neutral-100 text-neutral-900 inline-flex items-center gap-1.5">
-                        {project.title}
-                        <span
-                          title="Projet privé"
-                          aria-label="Projet privé"
-                          className="inline-flex"
-                        >
-                          <Lock size={11} className="dark:text-neutral-500 text-neutral-400" />
-                        </span>
-                      </span>
-                    )}
-                  </div>
-
-                  <p className="text-sm dark:text-neutral-400 text-neutral-600 leading-relaxed mb-3">
-                    {project.description}
-                  </p>
-
-                  <ul className="flex flex-wrap gap-2 mb-3" aria-label="Technologies utilisées">
-                    {project.tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="text-xs font-medium px-2 py-0.5 rounded-full dark:bg-neutral-800 bg-neutral-200 dark:text-[#60a5fa] text-[#2563eb]"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {project.href && (
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-[#60a5fa] hover:underline"
-                    >
-                      Voir le site
-                      <ArrowUpRight size={12} />
-                    </a>
-                  )}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {projects.map((project) => (
+          <article
+            key={project.id}
+            className="group card flex flex-col overflow-hidden hover:-translate-y-1 hover:border-[#60a5fa]/50 transition duration-300"
+          >
+            <div className="px-4 pt-4 bg-gradient-to-br from-[#60a5fa]/15 via-[#818cf8]/10 to-transparent">
+              <div className="rounded-t-xl overflow-hidden bg-white shadow-2xl shadow-black/30 ring-1 ring-black/10">
+                <div className="flex gap-1.5 px-3 py-2 bg-neutral-100 border-b border-neutral-200" aria-hidden="true">
+                  <span className="w-2 h-2 rounded-full bg-[#ff5f57]" />
+                  <span className="w-2 h-2 rounded-full bg-[#febc2e]" />
+                  <span className="w-2 h-2 rounded-full bg-[#28c840]" />
                 </div>
-
-                {/* Image */}
-                <div className="sm:w-36 sm:flex-shrink-0 w-full">
-                  <div className="relative w-full sm:w-36 aspect-video rounded-md overflow-hidden border dark:border-neutral-700/50 border-neutral-200">
-                    <Image
-                      src={project.image}
-                      alt={`Capture d'écran de ${project.title}`}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 144px"
-                      className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
+                <div className="relative aspect-[21/10] overflow-hidden">
+                  <Image
+                    src={project.image}
+                    alt={`Capture d'écran de ${project.title}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 500px"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
                 </div>
               </div>
-            </article>
-          );
-        })}
+            </div>
+
+            <div className="flex flex-col flex-1 p-6">
+              <h3 className="flex items-center justify-between gap-2 text-lg font-semibold dark:text-neutral-100 text-neutral-900 mb-2">
+                {project.title}
+                {project.isPrivate && (
+                  <span className="inline-flex items-center gap-1 text-xs font-normal text-neutral-500">
+                    <Lock size={11} aria-hidden="true" /> Projet privé
+                  </span>
+                )}
+              </h3>
+
+              <p className="text-sm dark:text-neutral-400 text-neutral-600 leading-relaxed mb-5">
+                {project.description}
+              </p>
+
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
+                <ul className="flex flex-wrap gap-2" aria-label="Technologies utilisées">
+                  {project.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="text-xs font-medium px-2.5 py-1 rounded-full border dark:border-neutral-800 border-neutral-200 dark:text-[#93c5fd] text-[#1d4ed8]"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+
+                {project.href && (
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Voir le site ${project.title}`}
+                    className="inline-flex items-center gap-1 text-sm font-medium dark:text-[#60a5fa] text-[#1d4ed8] hover:underline"
+                  >
+                    Voir le site
+                    <ArrowUpRight size={14} />
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

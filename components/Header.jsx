@@ -74,15 +74,15 @@ export default function Header() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 dark:bg-[#0a0a0a]/90 bg-white/90 backdrop-blur-sm border-b dark:border-neutral-800/50 border-neutral-200/50">
-        <div className="max-w-content mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <header className="fixed top-3 left-3 right-3 z-50 max-w-3xl mx-auto rounded-full dark:bg-neutral-900/70 bg-white/70 backdrop-blur-xl border dark:border-white/10 border-neutral-200 shadow-lg shadow-black/5">
+        <div className="px-5 h-14 flex items-center justify-between">
 
           {/* Logo */}
           <Link
             href="/"
             onClick={close}
             className="font-semibold text-sm tracking-tight dark:text-neutral-100 text-neutral-900 hover:text-[#60a5fa] transition-colors"
-            aria-label={`${site.name} — accueil`}
+            aria-label={`${site.name}, accueil`}
           >
             {site.initials}
           </Link>
@@ -133,7 +133,7 @@ export default function Header() {
 
       {/* Menu mobile déroulant */}
       {menuOpen && (
-        <div className="fixed top-14 left-0 right-0 z-40 dark:bg-[#0a0a0a] bg-white border-b dark:border-neutral-800 border-neutral-200 sm:hidden">
+        <div className="fixed top-[4.75rem] left-3 right-3 z-40 rounded-3xl shadow-xl dark:bg-neutral-900 bg-white border dark:border-neutral-800 border-neutral-200 sm:hidden">
           <nav className="max-w-content mx-auto px-4 py-4 flex flex-col gap-1">
             {nav.map((item) => (
               <a

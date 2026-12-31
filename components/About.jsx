@@ -1,38 +1,36 @@
 import { expertise } from '@/data/content';
+import SectionTitle from './SectionTitle';
 
 export default function About() {
   return (
-    <section id="a-propos" className="py-16 scroll-mt-20">
-      <h2 className="text-xs font-semibold uppercase tracking-widest dark:text-neutral-500 text-neutral-400 mb-8">
-        À propos
-      </h2>
+    <section id="a-propos" className="py-16 scroll-mt-20 text-center">
+      <SectionTitle>À propos</SectionTitle>
 
-      <div className="space-y-5 dark:text-neutral-400 text-neutral-600 text-sm leading-relaxed mb-12">
+      <div className="max-w-2xl mx-auto space-y-5 dark:text-neutral-400 text-neutral-600 text-base leading-relaxed mb-12">
         <p>
-          Étudiant en L4 Informatique à l'Université Nongo Conakry (UNC) et fondateur de{' '}
-          <span className="dark:text-neutral-200 text-neutral-800 font-medium">OPB GROUPE</span>,
-          je construis des applications utilisées par des entreprises en Guinée — du logiciel
-          RH aux plateformes agricoles.
+          Étudiant en Licence 4 Informatique à l'Université Nongo Conakry (UNC) et fondateur
+          d'<span className="dark:text-neutral-200 text-neutral-800 font-medium">OPB GROUPE</span>,
+          je développe des applications utilisées par des entreprises en Guinée, de la gestion
+          des ressources humaines à l'agriculture.
         </p>
         <p>
-          J'apprécie les interfaces qui s'effacent derrière leur utilité, le code qu'on peut
-          relire six mois plus tard, et les projets où les contraintes techniques rejoignent
-          un vrai besoin terrain.
+          Je privilégie des interfaces claires, un code facile à maintenir et des projets qui
+          répondent à un vrai besoin du terrain.
         </p>
       </div>
 
       {/* Expertise */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {expertise.map((col) => (
-          <div key={col.title}>
-            <h3 className="text-xs font-semibold uppercase tracking-widest dark:text-neutral-500 text-neutral-400 mb-3">
+          <div key={col.title} className="card p-6">
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-4">
               {col.title}
             </h3>
-            <ul className="space-y-1.5">
+            <ul className="flex flex-wrap justify-center gap-2">
               {col.items.map((item) => (
                 <li
                   key={item}
-                  className="text-sm dark:text-neutral-300 text-neutral-700"
+                  className="text-sm px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-800/70 dark:text-neutral-200 text-neutral-700"
                 >
                   {item}
                 </li>

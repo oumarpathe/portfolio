@@ -1,4 +1,4 @@
-# oumarfl.com — Portfolio
+# Portfolio oumarfl.com
 
 Portfolio personnel d'Oumar Pathé Bah, développeur full-stack basé à Conakry.
 
@@ -39,6 +39,7 @@ components/
   Projects.jsx     Liste des projets (client — hover)
   About.jsx        À propos + expertise
   Contact.jsx      Liens directs + formulaire (client)
+  SectionTitle.jsx Titre de section
   Footer.jsx       Pied de page
 data/
   content.js       Toutes les données du site

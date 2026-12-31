@@ -4,8 +4,8 @@ import { site } from '@/data/content';
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Développeur full-stack`,
-    template: `%s — ${site.name}`,
+    default: `${site.name} | Développeur full-stack`,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
@@ -17,7 +17,7 @@ export const metadata = {
     type: 'website',
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — Développeur full-stack`,
+    title: `${site.name} | Développeur full-stack`,
     description: site.description,
     images: [
       {
@@ -31,7 +31,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${site.name} — Développeur full-stack`,
+    title: `${site.name} | Développeur full-stack`,
     description: site.description,
     images: [site.ogImage],
   },
@@ -55,6 +55,11 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr" className="dark" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
